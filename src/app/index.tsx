@@ -1,17 +1,157 @@
 import {
   ScrollView,
   StyleSheet,
-  View
+  Text,
+  TouchableOpacity,
+  View,
 } from "react-native";
 
 export default function HomeScreen() {
-  return(
-    <ScrollView style={StyleSheet.container}>
+  return (
+    <ScrollView style={styles.container}>
+
       <View style={styles.header}>
-        <text style={StyleSheet.greeting}>
-          Olá
-        </text>
+        <Text style={styles.greeting}>
+          Bem-vindo ao Brown Delivery! 👋
+        </Text>
+
+        <Text style={styles.title}>
+          O que deseja comer hoje?
+        </Text>
       </View>
+
+      <View style={styles.banner}>
+        <Text style={styles.offer}>
+          OFERTA ESPECIAL
+        </Text>
+
+        <Text style={styles.bannerTitle}>
+          Brownie + Café Gelado
+        </Text>
+
+        <Text style={styles.bannerText}>
+          Uma combinação perfeita para seu pedido.
+        </Text>
+
+        
+
+        <TouchableOpacity style={styles.button}>
+          <Text style={styles.buttonText}>
+            Aproveitar
+          </Text>
+        </TouchableOpacity>
+      </View>
+
+      <Text style={styles.sectionTitle}>
+        Categorias
+      </Text>
+
+      <View style={styles.categories}>
+
+        <TouchableOpacity style={styles.category}>
+          <Text style={styles.emoji}>🍔</Text>
+          <Text>Nossos Brownies</Text>
+        </TouchableOpacity>
+
+
+
+      </View>
+
     </ScrollView>
-  )
+  );
 }
+
+const styles = StyleSheet.create({
+
+  container: {
+    flex: 1,
+    backgroundColor: "#ffffff",
+    paddingHorizontal: 20,
+  },
+
+  header: {
+    marginTop: 50,
+    marginBottom: 25,
+  },
+
+  greeting: {
+    fontSize: 16,
+    color: "#5D4037",
+  },
+
+  title: {
+    fontSize: 28,
+    fontWeight: "bold",
+    marginTop: 5,
+  },
+
+  banner: {
+    backgroundColor: "#3E2723",
+    borderRadius: 20,
+    padding: 25,
+  },
+
+  offer: {
+    color: "#ffffff",
+    fontSize: 13,
+    fontWeight: "bold",
+  },
+
+  bannerTitle: {
+    color: "#ffffff",
+    fontSize: 25,
+    fontWeight: "bold",
+    marginTop: 8,
+  },
+
+
+
+  bannerText: {
+    color: "#ffffff",
+    fontSize: 15,
+    marginTop: 8,
+  },
+
+  button: {
+    backgroundColor: "#ffffff",
+    paddingVertical: 12,
+    paddingHorizontal: 20,
+    borderRadius: 10,
+    marginTop: 20,
+    alignSelf: "flex-start",
+  },
+
+  buttonText: {
+    color: "#FFD54F",
+    fontWeight: "bold",
+  },
+
+  sectionTitle: {
+    fontSize: 22,
+    fontWeight: "bold",
+    marginTop: 30,
+    marginBottom: 15,
+  },
+
+  categories: {
+    flexDirection: "row",
+    flexDirection: "wrap",
+    justifyContent: "space-between",
+    marginTop: 12,
+  },
+
+  category: {
+    width: "30%",
+    backgroundColor: "#FFF3E6",
+    paddingVertical: 14,
+    borderRadius: 15,
+    alignItems: 'center',
+    marginBottom: 12,
+  },
+
+  emoji: {
+    fontSize: 26,
+    marginBottom: 4,
+  },
+
+});
