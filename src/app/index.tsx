@@ -53,7 +53,34 @@ export default function HomeScreen() {
           <Text>Nossos Brownies</Text>
         </TouchableOpacity>
 
+         <TouchableOpacity style={styles.category}>
+          <Text style={styles.emoji}>🍔</Text>
+          <Text>Nossos Brownies</Text>
+        </TouchableOpacity>
 
+         <TouchableOpacity style={styles.category}>
+          <Text style={styles.emoji}>🍔</Text>
+          <Text>Nossos Brownies</Text>
+        </TouchableOpacity>
+
+      </View>
+
+      <View style={styles.categories}>
+
+        <TouchableOpacity style={styles.category}>
+          <Text style={styles.emoji}>🍔</Text>
+          <Text>Nossos Brownies</Text>
+        </TouchableOpacity>
+
+         <TouchableOpacity style={styles.category}>
+          <Text style={styles.emoji}>🍔</Text>
+          <Text>Nossos Brownies</Text>
+        </TouchableOpacity>
+
+         <TouchableOpacity style={styles.category}>
+          <Text style={styles.emoji}>🍔</Text>
+          <Text>Nossos Brownies</Text>
+        </TouchableOpacity>
 
       </View>
 
@@ -76,7 +103,7 @@ const styles = StyleSheet.create({
 
   greeting: {
     fontSize: 16,
-    color: "#5D4037",
+    color: "#666666",
   },
 
   title: {
@@ -86,7 +113,7 @@ const styles = StyleSheet.create({
   },
 
   banner: {
-    backgroundColor: "#3E2723",
+    backgroundColor: "#FE8C00",
     borderRadius: 20,
     padding: 25,
   },
@@ -104,8 +131,6 @@ const styles = StyleSheet.create({
     marginTop: 8,
   },
 
-
-
   bannerText: {
     color: "#ffffff",
     fontSize: 15,
@@ -122,7 +147,7 @@ const styles = StyleSheet.create({
   },
 
   buttonText: {
-    color: "#FFD54F",
+    color: "#FE8C00",
     fontWeight: "bold",
   },
 
@@ -135,23 +160,21 @@ const styles = StyleSheet.create({
 
   categories: {
     flexDirection: "row",
-    flexDirection: "wrap",
     justifyContent: "space-between",
-    marginTop: 12,
+    marginTop: 10,
   },
 
   category: {
     width: "30%",
     backgroundColor: "#FFF3E6",
-    paddingVertical: 14,
+    paddingVertical: 18,
     borderRadius: 15,
-    alignItems: 'center',
-    marginBottom: 12,
+    alignItems: "center",
   },
 
   emoji: {
-    fontSize: 26,
-    marginBottom: 4,
+    fontSize: 30,
+    marginBottom: 5,
   },
 
 });
