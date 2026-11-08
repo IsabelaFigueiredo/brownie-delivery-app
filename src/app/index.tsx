@@ -1,4 +1,6 @@
+import { router } from "expo-router";
 import {
+  Image,
   ScrollView,
   StyleSheet,
   Text,
@@ -6,36 +8,80 @@ import {
   View,
 } from "react-native";
 
+const categorias = [
+  {
+    nome: "Clássicos",
+    imagem: require("assets/brownie-tradicional.png"),
+  },
+  {
+    nome: "Recheados",
+    imagem: require("assets/brownie-caramelo.png"),
+  },
+  {
+    nome: "Especiais",
+    imagem: require("assets/brownie-frutos.png"),
+  },
+];
+
+const destaques = [
+  {
+    nome: "Brownie de Nutella",
+    imagem: require("assets/brownie-nutella.png"),
+  },
+  {
+    nome: "Brownie de Pistache",
+    imagem: require("assets/brownie-pistache.png"),
+  },
+];
+
 export default function HomeScreen() {
+
+  function abrirCardapio() {
+    router.push("/explore");
+  }
   return (
     <ScrollView style={styles.container}>
 
       <View style={styles.header}>
         <Text style={styles.greeting}>
-          Bem-vindo ao Brown Delivery! 👋
+          Que bom ter você aqui! 👋
         </Text>
 
         <Text style={styles.title}>
-          O que deseja comer hoje?
+          O seu dia merece um brownie
         </Text>
       </View>
 
       <View style={styles.banner}>
-        <Text style={styles.offer}>
-          OFERTA ESPECIAL
-        </Text>
+        <View style={styles.bannerRow}>
+          <View style={styles.bannerContent}>
+            <View style={styles.offerBadge}>
+              <Text style={styles.offer}>OFERTA ESPECIAL</Text>
+            </View>
 
-        <Text style={styles.bannerTitle}>
-          Brownie + Café Gelado
-        </Text>
+            <Text style={styles.bannerTitle}>
+              Seu trio de favoritos
+            </Text>
 
-        <Text style={styles.bannerText}>
-          Uma combinação perfeita para seu pedido.
-        </Text>
+            <Text style={styles.bannerText}>
+              Três brownies para adoçar o seu dia.
+            </Text>
+          </View>
 
+          <Image
+            source={require("assets/trio.png")}
+            style={styles.bannerImage}
+            resizeMode="contain"
+            accessibilityLabel="Trio de brownies"
+          />
+        </View>
+        <TouchableOpacity 
+        style={styles.button}
+        onPress={abrirCardapio}
+        activeOpacity={0.8}
+        accessibilityRole="button"
         
-
-        <TouchableOpacity style={styles.button}>
+        >
           <Text style={styles.buttonText}>
             Aproveitar
           </Text>
@@ -50,20 +96,24 @@ export default function HomeScreen() {
 
         <TouchableOpacity style={styles.category}>
           <Text style={styles.emoji}>🍔</Text>
-          <Text>Nossos Brownies</Text>
+          <Text>Classicos</Text>
         </TouchableOpacity>
 
          <TouchableOpacity style={styles.category}>
           <Text style={styles.emoji}>🍔</Text>
-          <Text>Nossos Brownies</Text>
+          <Text>Recheados</Text>
         </TouchableOpacity>
 
          <TouchableOpacity style={styles.category}>
           <Text style={styles.emoji}>🍔</Text>
-          <Text>Nossos Brownies</Text>
+          <Text>Especiais</Text>
         </TouchableOpacity>
 
       </View>
+
+      <Text style={styles.sectionTitle}>
+        Destaques
+      </Text>
 
       <View style={styles.categories}>
 
@@ -77,11 +127,7 @@ export default function HomeScreen() {
           <Text>Nossos Brownies</Text>
         </TouchableOpacity>
 
-         <TouchableOpacity style={styles.category}>
-          <Text style={styles.emoji}>🍔</Text>
-          <Text>Nossos Brownies</Text>
-        </TouchableOpacity>
-
+         
       </View>
 
     </ScrollView>
@@ -113,7 +159,7 @@ const styles = StyleSheet.create({
   },
 
   banner: {
-    backgroundColor: "#FE8C00",
+    backgroundColor: "#4A291C",
     borderRadius: 20,
     padding: 25,
   },

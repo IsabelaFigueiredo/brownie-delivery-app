@@ -59,4 +59,12 @@ export const products: Product[] = [
     category: "Especiais",
     image: require("assets/brownie-pistache.png"),
   },
+  {
+    id: "7",
+    name: "Brownie de Nutella",
+    description: "Brownie com cobertura de nutella e avelã.",
+    price: 13.90,
+    category: "Especiais",
+    image: require("assets/brownie-nutella.png"),
+  },
 ];
