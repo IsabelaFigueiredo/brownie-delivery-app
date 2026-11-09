@@ -11,26 +11,26 @@ import {
 const categorias = [
   {
     nome: "Clássicos",
-    imagem: require("assets/brownie-tradicional.png"),
+    imagem: require("../../assets/brownie-tradicional.png"),
   },
   {
     nome: "Recheados",
-    imagem: require("assets/brownie-caramelo.png"),
+    imagem: require("../../assets/brownie-caramelo.png"),
   },
   {
     nome: "Especiais",
-    imagem: require("assets/brownie-frutos.png"),
+    imagem: require("../../assets/brownie-frutos.png"),
   },
 ];
 
 const destaques = [
   {
     nome: "Brownie de Nutella",
-    imagem: require("assets/brownie-nutella.png"),
+    imagem: require("../../assets/brownie-nutella.png"),
   },
   {
     nome: "Brownie de Pistache",
-    imagem: require("assets/brownie-pistache.png"),
+    imagem: require("../../assets/brownie-pistache.png"),
   },
 ];
 
@@ -40,7 +40,10 @@ export default function HomeScreen() {
     router.push("/explore");
   }
   return (
-    <ScrollView style={styles.container}>
+    <ScrollView 
+      style={styles.container}
+    
+    >
 
       <View style={styles.header}>
         <Text style={styles.greeting}>
@@ -69,7 +72,7 @@ export default function HomeScreen() {
           </View>
 
           <Image
-            source={require("assets/trio.png")}
+            source={require("../../assets/trio.png")}
             style={styles.bannerImage}
             resizeMode="contain"
             accessibilityLabel="Trio de brownies"
@@ -94,19 +97,51 @@ export default function HomeScreen() {
 
       <View style={styles.categories}>
 
-        <TouchableOpacity style={styles.category}>
-          <Text style={styles.emoji}>🍔</Text>
-          <Text>Classicos</Text>
+        <TouchableOpacity 
+          style={styles.category}
+          onPress={abrirCardapio}
+          activeOpacity={0.8}
+          accessibilityRole="button"
+          accessibilityLabel="Ver brownies clássicos">
+          <Image
+            source={require("../../assets/brownie-tradicional.png")}
+            style={styles.categoryImage}
+            resizeMode="contain"
+          />
+          
+          <Text style={styles.categoryname} >Clássicos</Text>
         </TouchableOpacity>
 
-         <TouchableOpacity style={styles.category}>
-          <Text style={styles.emoji}>🍔</Text>
-          <Text>Recheados</Text>
+         <TouchableOpacity 
+          style={styles.category}
+          onPress={abrirCardapio}
+          activeOpacity={0.8}
+          accessibilityRole="button"
+          accessibilityLabel="Ver brownies recheados">
+
+            <Image
+            source={require("../../assets/brownie-caramelo.png")}
+            style={styles.categoryImage}
+            resizeMode="contain"
+          />
+          
+          <Text style={styles.categoryname} >Recheados</Text>
         </TouchableOpacity>
 
-         <TouchableOpacity style={styles.category}>
-          <Text style={styles.emoji}>🍔</Text>
-          <Text>Especiais</Text>
+         <TouchableOpacity 
+          style={styles.category}
+          onPress={abrirCardapio}
+          activeOpacity={0.8}
+          accessibilityRole="button"
+          accessibilityLabel="Ver brownies especiais">
+
+            <Image
+            source={require("../../assets/brownie-frutos.png")}
+            style={styles.categoryImage}
+            resizeMode="contain"
+          />
+          
+          <Text style={styles.categoryname} >Especiais</Text>
         </TouchableOpacity>
 
       </View>
@@ -117,14 +152,36 @@ export default function HomeScreen() {
 
       <View style={styles.categories}>
 
-        <TouchableOpacity style={styles.category}>
-          <Text style={styles.emoji}>🍔</Text>
-          <Text>Nossos Brownies</Text>
+        <TouchableOpacity 
+          style={styles.category2}
+          onPress={abrirCardapio}
+          activeOpacity={0.8}
+          accessibilityRole="button"
+          accessibilityLabel="Ver brownie de nutella">
+
+            <Image
+            source={require("../../assets/brownie-nutella.png")}
+            style={styles.categoryImage2}
+            resizeMode="contain"
+          />
+          
+          <Text style={styles.categoryname2} >Brownie de Nutella</Text>
         </TouchableOpacity>
 
-         <TouchableOpacity style={styles.category}>
-          <Text style={styles.emoji}>🍔</Text>
-          <Text>Nossos Brownies</Text>
+         <TouchableOpacity 
+          style={styles.category2}
+          onPress={abrirCardapio}
+          activeOpacity={0.8}
+          accessibilityRole="button"
+          accessibilityLabel="Ver brownie de pistache">
+
+            <Image
+            source={require("../../assets/brownie-pistache.png")}
+            style={styles.categoryImage2}
+            resizeMode="contain"
+          />
+          
+          <Text style={styles.categoryname2} >Brownie de Pistache</Text>
         </TouchableOpacity>
 
          
@@ -154,26 +211,44 @@ const styles = StyleSheet.create({
 
   title: {
     fontSize: 28,
-    fontWeight: "bold",
+    fontWeight: "800",
     marginTop: 5,
   },
 
   banner: {
-    backgroundColor: "#4A291C",
-    borderRadius: 20,
-    padding: 25,
+    backgroundColor: "#542815",
+    borderRadius: 22,
+    padding: 17,
+  },
+
+  bannerRow: {
+    flexDirection: "row",
+    alignItems: "center",
+  },
+
+   bannerContent: {
+    flex: 1,
+  },
+
+   offerBadge: {
+    backgroundColor: "#C5D691",
+    borderRadius: 22,
+    paddingHorizontal: 10,
+    paddingVertical: 6,
+    alignSelf: "flex-start",
+    marginBottom: 12,
   },
 
   offer: {
-    color: "#ffffff",
-    fontSize: 13,
-    fontWeight: "bold",
+    color: "#4A2113",
+    fontSize: 11,
+    fontWeight: "800",
   },
 
   bannerTitle: {
-    color: "#ffffff",
+    color: "#fff3Df",
     fontSize: 25,
-    fontWeight: "bold",
+    fontWeight: "800",
     marginTop: 8,
   },
 
@@ -183,23 +258,29 @@ const styles = StyleSheet.create({
     marginTop: 8,
   },
 
+  bannerImage: {
+    width: "50%",
+    height: 300,
+    marginLeft: 3,
+  },
+
   button: {
     backgroundColor: "#ffffff",
     paddingVertical: 12,
-    paddingHorizontal: 20,
-    borderRadius: 10,
-    marginTop: 20,
+    paddingHorizontal: 18,
+    borderRadius: 14,
+    marginTop: 16,
     alignSelf: "flex-start",
   },
 
   buttonText: {
-    color: "#FE8C00",
+    color: "#4A2113",
     fontWeight: "bold",
   },
 
   sectionTitle: {
     fontSize: 22,
-    fontWeight: "bold",
+    fontWeight: "800",
     marginTop: 30,
     marginBottom: 15,
   },
@@ -207,20 +288,52 @@ const styles = StyleSheet.create({
   categories: {
     flexDirection: "row",
     justifyContent: "space-between",
-    marginTop: 10,
+    gap:8,
   },
 
   category: {
     width: "30%",
     backgroundColor: "#FFF3E6",
     paddingVertical: 18,
-    borderRadius: 15,
+    borderRadius: 16,
     alignItems: "center",
+    
   },
 
-  emoji: {
-    fontSize: 30,
-    marginBottom: 5,
+  category2: {
+    width: "50%",
+    backgroundColor: "#FFF3E6",
+    paddingVertical: 10,
+    borderRadius: 16,
+    alignItems: "center",
+    
   },
+
+
+  categoryImage: {
+  width: "100%",
+  height: 70,
+  marginBottom: 8, // Espaço entre imagem e nome
+},
+
+categoryImage2: {
+  width: "100%",
+  height: 90,
+  marginBottom: 8, // Espaço entre imagem e nome
+},
+
+  categoryname: {
+  color: "#4A2113",
+  fontSize: 13,
+  fontWeight: "700",
+  textAlign: "center",
+},
+
+categoryname2: {
+  color: "#4A2113",
+  fontSize: 15,
+  fontWeight: "700",
+  textAlign: "center",
+},
 
 });
