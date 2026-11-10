@@ -8,31 +8,7 @@ import {
   View,
 } from "react-native";
 
-const categorias = [
-  {
-    nome: "Clássicos",
-    imagem: require("../../assets/brownie-tradicional.png"),
-  },
-  {
-    nome: "Recheados",
-    imagem: require("../../assets/brownie-caramelo.png"),
-  },
-  {
-    nome: "Especiais",
-    imagem: require("../../assets/brownie-frutos.png"),
-  },
-];
 
-const destaques = [
-  {
-    nome: "Brownie de Nutella",
-    imagem: require("../../assets/brownie-nutella.png"),
-  },
-  {
-    nome: "Brownie de Pistache",
-    imagem: require("../../assets/brownie-pistache.png"),
-  },
-];
 
 export default function HomeScreen() {
 
@@ -42,7 +18,7 @@ export default function HomeScreen() {
   return (
     <ScrollView 
       style={styles.container}
-    
+      contentContainerStyle={styles.content}
     >
 
       <View style={styles.header}>
@@ -199,6 +175,11 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
   },
 
+  content: {
+    paddingTop: 16,
+    paddingBottom: 32,
+},
+
   header: {
     marginTop: 50,
     marginBottom: 25,
@@ -206,13 +187,14 @@ const styles = StyleSheet.create({
 
   greeting: {
     fontSize: 16,
-    color: "#666666",
+    color: "#4A2113",
   },
 
   title: {
     fontSize: 28,
     fontWeight: "800",
     marginTop: 5,
+    color: "#4A2113",
   },
 
   banner: {
@@ -247,29 +229,31 @@ const styles = StyleSheet.create({
 
   bannerTitle: {
     color: "#fff3Df",
-    fontSize: 25,
+    fontSize: 29,
     fontWeight: "800",
     marginTop: 8,
   },
 
   bannerText: {
-    color: "#ffffff",
+    color: "#FFF3DF",
     fontSize: 15,
     marginTop: 8,
   },
 
   bannerImage: {
-    width: "50%",
-    height: 300,
-    marginLeft: 3,
+    width: 130,
+    height: 180,
+    top: 35,
+    transform: [{ scale: 1.7 }],
+    
   },
 
   button: {
-    backgroundColor: "#ffffff",
-    paddingVertical: 12,
+    backgroundColor: "#FAE7C8",
+    paddingVertical: 11,
     paddingHorizontal: 18,
     borderRadius: 14,
-    marginTop: 16,
+    marginTop: 10,
     alignSelf: "flex-start",
   },
 
@@ -283,6 +267,7 @@ const styles = StyleSheet.create({
     fontWeight: "800",
     marginTop: 30,
     marginBottom: 15,
+    color: "#4a2113a6"
   },
 
   categories: {
@@ -293,19 +278,24 @@ const styles = StyleSheet.create({
 
   category: {
     width: "30%",
-    backgroundColor: "#FFF3E6",
+    backgroundColor: "#F9EFE2",
     paddingVertical: 18,
     borderRadius: 16,
     alignItems: "center",
+    borderWidth: 0.5,
+    borderColor: "#e9dbcb",
     
   },
 
   category2: {
     width: "50%",
-    backgroundColor: "#FFF3E6",
+    backgroundColor: "#F9EFE2",
     paddingVertical: 10,
     borderRadius: 16,
     alignItems: "center",
+    borderWidth: 0.5,
+    borderColor: "#e9dbcb",
+    
     
   },
 
@@ -325,14 +315,14 @@ categoryImage2: {
   categoryname: {
   color: "#4A2113",
   fontSize: 13,
-  fontWeight: "700",
+  fontWeight: "800",
   textAlign: "center",
 },
 
 categoryname2: {
   color: "#4A2113",
   fontSize: 15,
-  fontWeight: "700",
+  fontWeight: "800",
   textAlign: "center",
 },
 
