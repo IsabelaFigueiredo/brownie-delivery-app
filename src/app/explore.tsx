@@ -1,121 +1,67 @@
-import {
-  Image,
-  ScrollView,
-  StyleSheet,
-  Text,
-  TextInput,
-  View,
-} from "react-native";
-
 import { products } from "@/constants/products";
-import { useState, } from "react";
+import { useState } from "react";
+import { FlatList, Image, Text, TextInput, View } from "react-native";
 
-
-export default function ExploreScreen() {
-   const [pesquisa, setPesquisa] = useState("");
-
-    return (
-      <ScrollView 
-      contentContainerStyle={styles.content}
-      style={styles.container}>
-
-        <Text style={styles.titulo}>Nosso cardápio</Text>
-
-        <TextInput
-          style={styles.pesquisa}
-          placeholder="Buscar brownie..."
-          value={pesquisa}
-          onChangeText={setPesquisa}
-        />
-
-        {products.map((produto) => (
-          <View  key={produto.id} style={styles.card}>
-            <Image
-              source={produto.image}
-              style={styles.imagem}
-              resizeMode="contain"
-            />
-
-            <View style= {styles.info}>
-              <Text style={styles.nome}>{produto.name}</Text>
-              <Text style={styles.descric}>{produto.description}</Text>
-              <Text style={styles.preco}>R${produto.price}</Text>
-
-            </View>
-          </View>
-
-          
-        ))}
-      </ScrollView>
-    );
+function normalizar(texto: string) {
+  return texto
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "");
 }
 
-const styles = StyleSheet.create({
+export default function ExploreScreen() {
+  const [pesquisa, setPesquisa] = useState("");
 
-  container: {
-    flex: 1,
-    backgroundColor: "#ffffff",
-    paddingHorizontal: 5,
-  },
+  const produtosFiltrados = products.filter((produto) =>
+    normalizar(produto.name).includes(normalizar(pesquisa))
+  );
 
-  content: {
-    padding: 23,
-  },
+  return (
+    <View className="flex-1 bg-white px-[23px] pt-[23px]">
+      <Text className="mb-[16px] text-[24px] font-extrabold text-marrom-800">
+        Nosso cardápio
+      </Text>
 
-  titulo: {
-    fontSize: 24,
-    fontWeight: "800",
-    color: "#542815",
-    marginBottom: 16,
-  },
+      <TextInput
+        className="rounded-[12px] border border-[#D8C5B8] bg-white p-[12px]"
+        placeholder="Buscar brownie..."
+        placeholderTextColor="#9A8579"
+        value={pesquisa}
+        onChangeText={setPesquisa}
+        autoCorrect={false}
+      />
 
-  pesquisa: {
-    backgroundColor: "#FFFFFF",
-    borderWidth: 1,
-    borderColor: "#D8C5B8",
-    borderRadius: 12,
-    padding: 12,
-  },
-
-  card:{
-    flexDirection: "row",
-    alignItems:"center",
-    backgroundColor: "#fcf7efea",
-    borderRadius: 16,
-    padding:19,
-    marginBottom: 5,
-    marginTop:15,
-
-  },
-
-  imagem:{
-    width:110,
-    height:110,
-    marginRight:12,
-
-  },
-  
-  info:{
-    flex:1
-  },
-
-  nome:{
-    fontSize:16,
-    fontWeight:"bold",
-    color: "#72833f"
-  },
-
-  descric:{
-    fontSize:10,
-    fontWeight:"condensed",
-    color: "#434b2e",
-    marginTop:6,
-  },
-
-  preco:{
-    fontSize:12,
-    fontWeight:"bold",
-    color: "#382626",
-    marginTop:6,
-  }
-});
+      <FlatList
+        data={produtosFiltrados}
+        keyExtractor={(produto) => String(produto.id)}
+        showsVerticalScrollIndicator={false}
+        contentContainerClassName="gap-[15px] pt-[15px] pb-[32px]"
+        ListEmptyComponent={
+          <Text className="mt-[24px] text-center text-marrom-900">
+            Nenhum brownie encontrado 😕
+          </Text>
+        }
+        renderItem={({ item: produto }) => (
+          <View className="flex-row items-center rounded-[16px] bg-creme-100 p-[19px]">
+            <Image
+              source={produto.image}
+              className="mr-[12px] h-[110px] w-[110px]"
+              resizeMode="contain"
+            />
+            <View className="flex-1">
+              <Text className="text-[16px] font-bold text-verde-700">
+                {produto.name}
+              </Text>
+              <Text className="mt-[6px] text-[13px] text-[#434b2e]">
+                {produto.description}
+              </Text>
+              <Text className="mt-[6px] text-[14px] font-bold text-[#382626]">
+                R$ {produto.price.toFixed(2).replace(".", ",")}
+              </Text>
+            </View>
+          </View>
+        )}
+      />
+    </View>
+  );
+}
