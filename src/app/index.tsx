@@ -1,4 +1,4 @@
-import { router } from "expo-router";
+import { useState } from "react";
 import {
   Image,
   ScrollView,
@@ -7,13 +7,12 @@ import {
   View
 } from "react-native";
 
-
+import ProductCard from "@/components/product-card";
+import { products } from "@/constants/products";
 
 export default function HomeScreen() {
-
-  function abrirCardapio() {
-    router.push("/explore");
-  }
+  const [cartCount, setCartCount]=useState(0);
+  
   return (
     <ScrollView 
       className="flex-1 bg-white px-[20px]"
@@ -31,17 +30,17 @@ export default function HomeScreen() {
       </View>
 
       <View className="bg-[#542815] rounded-[22px] p-[17px]">
-        <View className="flex-grow items-center">
+        <View className="flex-row items-center">
           <View className="flex-1">
             <View className="bg-[#C5D691] rounded-[22px] px-[10px] py-[6px] mb-[12px] self-start">
-              <Text className="bg-[#4A2113] text-[11px] font-extrabold">OFERTA ESPECIAL</Text>
+              <Text className="text-[#4A2113] text-[11px] font-extrabold">OFERTA ESPECIAL</Text>
             </View>
 
             <Text className="text-[#fff3df] text-[29px] font-extrabold mt-[8px]">
               Seu trio de favoritos
             </Text>
 
-            <Text className=" text-[#fff3df] text-[15px] mp-[8px]">
+            <Text className=" text-[#fff3df] text-[15px] mt-[8px]">
               Três brownies para adoçar o seu dia.
             </Text>
           </View>
@@ -55,24 +54,22 @@ export default function HomeScreen() {
         </View>
         <TouchableOpacity 
         className="bg-[#FAE7C8] px-[18px] py-[11px] rounded-[14px] mt-[10px] self-start "
-        onPress={abrirCardapio}
-        activeOpacity={0.8}
+        
         accessibilityRole="button">
           
           <Text className="text-[#4A2113] font-bold">Aproveitar</Text>
         </TouchableOpacity>
       </View>
 
-      <Text className="text-[22px] font-extrabold mt-[30px] mb-[15px] text-[#4a2113]">
+      <Text className="text-[22px] font-extrabold mt-[30px] mb-[10px] text-[#4a2113]">
         Categorias
       </Text>
 
-      <View className="flex-row justify-between gap-8">
+      <View className="flex-row justify-between gap-4">
 
         <TouchableOpacity 
           className="w-[30%] bg-[#F9EFE2] py-[18px] rounded-[16px] items-center border-[0.5px] border-[#e9dbcb]"
-          onPress={abrirCardapio}
-          activeOpacity={0.8}
+          
           accessibilityRole="button"
           accessibilityLabel="Ver brownies clássicos">
           <Image
@@ -86,8 +83,7 @@ export default function HomeScreen() {
 
          <TouchableOpacity 
           className="w-[30%] bg-[#F9EFE2] py-[18px] rounded-[16px] items-center border-[0.5px] border-[#e9dbcb]"
-          onPress={abrirCardapio}
-          activeOpacity={0.8}
+          
           accessibilityRole="button"
           accessibilityLabel="Ver brownies recheados">
 
@@ -97,13 +93,12 @@ export default function HomeScreen() {
             resizeMode="contain"
           />
           
-          <Text className="text-[#4A2113] tetxt-[13px] font-extrabold text-center" >Recheados</Text>
+          <Text className="text-[#4A2113] text-[13px] font-extrabold text-center" >Recheados</Text>
         </TouchableOpacity>
 
          <TouchableOpacity 
           className="w-[30%] bg-[#F9EFE2] py-[18px] rounded-[16px] items-center border-[0.5px] border-[#e9dbcb]"
-          onPress={abrirCardapio}
-          activeOpacity={0.8}
+          
           accessibilityRole="button"
           accessibilityLabel="Ver brownies especiais">
 
@@ -113,21 +108,29 @@ export default function HomeScreen() {
             resizeMode="contain"
           />
           
-          <Text className="text-[#4A2113] tetxt-[13px] font-extrabold text-center" >Especiais</Text>
+          <Text className="text-[#4A2113] text-[13px] font-extrabold text-center" >Especiais</Text>
         </TouchableOpacity>
 
       </View>
 
       <Text className="text-[22px] font-extrabold mt-[30px] mb-[15px] text-[#4a2113]">
-        Destaques
+        Destaques da Semana
       </Text>
 
-      <View className="flex-row justify-between gap-8">
+      <View className="flex-row justify-between flex-wrap">
+        {products.map((products) => (
+          <ProductCard
+            key={products.id}
+            name={products.name}
+            price={products.price}
+            onAdd={() => setCartCount(cartCount + 1)} 
+            image={products.image} 
+            description={products.description}          />
+        ))}
 
         <TouchableOpacity 
-          className="w-[40%] bg-[#F9EFE2] py-[10px] rounded-[16px] items-center border-[##e9dbcb]"
-          onPress={abrirCardapio}
-          activeOpacity={0.8}
+          className="w-[48%] bg-[#F9EFE2]  py-[10px] rounded-[16px] items-center border-[##e9dbcb]"
+          
           accessibilityRole="button"
           accessibilityLabel="Ver brownie de nutella">
 
@@ -137,13 +140,12 @@ export default function HomeScreen() {
             resizeMode="contain"
           />
           
-          <Text className="text-[#4A2113] tetxt-[15px] font-extrabold text-center" >Brownie de Nutella</Text>
+          <Text className="text-[#4A2113] text-[15px] font-extrabold text-center" >Brownie de Nutella</Text>
         </TouchableOpacity>
 
          <TouchableOpacity 
-          className="w-[40%] bg-[#F9EFE2] py-[10px] rounded-[16px] items-center border-[#e9dbcb]"
-          onPress={abrirCardapio}
-          activeOpacity={0.8}
+          className="w-[48%] bg-[#F9EFE2] py-[10px] rounded-[16px] items-center border-[#e9dbcb]"
+          
           accessibilityRole="button"
           accessibilityLabel="Ver brownie de pistache">
 
@@ -153,7 +155,7 @@ export default function HomeScreen() {
             resizeMode="contain"
           />
           
-          <Text className="text-[#4A2113] tetxt-[15px] font-extrabold text-center" >Brownie de Pistache</Text>
+          <Text className="text-[#4A2113] text-[15px] font-extrabold text-center" >Brownie de Pistache</Text>
         </TouchableOpacity>
 
          

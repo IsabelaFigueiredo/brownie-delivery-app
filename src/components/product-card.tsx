@@ -1,48 +1,54 @@
 
 import {
   Image,
-  StyleSheet,
+  ImageSourcePropType,
   Text,
   TouchableOpacity,
   View,
 } from "react-native";
 
-import type { Product } from "src/constants/products.ts";
 
 type ProductCardProps = {
-  product: Product;
-  onAdd: (product: Product) => void;
+  name:string;
+  price: number;
+  image: ImageSourcePropType;
+  description: string;
+  onAdd: () => void;  
 };
 
 export default function ProductCard({
-  product,
+   name,
+  price,
+  image,
+  description,
   onAdd,
 }: ProductCardProps) {
   return (
-    <View style={styles.card}>
+    <View className="bg-[#FFF3E6] rounded-[15px] mb-[15px]">
       <Image
-        source={product.image}
-        style={styles.image}
+        source={image}
+        className="w-full h-[170px]"
       />
+      
 
-      <View style={styles.content}>
-        <Text style={styles.name}>
-          {product.name}
+      <View className="p-[15px]">
+        <Text className="text-[18px] font-bold text-[#3E2723]">
+          {name}
         </Text>
 
-        <Text style={styles.description}>
-          {product.description}
+        <Text className="text-[14px] text-[#666666] mt-[5px]">
+          {description}
         </Text>
 
-        <Text style={styles.price}>
-          R$ {product.price.toFixed(2).replace(".", ",")}
+        <Text className="text-[18px] font-bold text-[#5D4037] mt-[10px]">
+          R$ {price.toFixed(2)}
         </Text>
 
         <TouchableOpacity
-          style={styles.button}
-          onPress={() => onAdd(product)}
+          onPress={onAdd}
+          className="bg-[#5D4037] p-[12px] rounded-[10px] items-center mt-[12px]"
         >
-          <Text style={styles.buttonText}>
+          <Text className="text-[#ffffff] font-bold">
             Adicionar ao carrinho
           </Text>
         </TouchableOpacity>
@@ -51,52 +57,5 @@ export default function ProductCard({
   );
 }
 
-const styles = StyleSheet.create({
-  card: {
-    backgroundColor: "#FFF3E6",
-    borderRadius: 15,
-    marginBottom: 15,
-    overflow: "hidden",
-  },
 
-  image: {
-    width: "100%",
-    height: 170,
-  },
-
-  content: {
-    padding: 15,
-  },
-
-  name: {
-    fontSize: 18,
-    fontWeight: "bold",
-    color: "#3E2723",
-  },
-
-  description: {
-    fontSize: 14,
-    color: "#666666",
-    marginTop: 5,
-  },
-
-  price: {
-    fontSize: 18,
-    fontWeight: "bold",
-    color: "#5D4037",
-    marginTop: 10,
-  },
-
-  button: {
-    backgroundColor: "#5D4037",
-    padding: 12,
-    borderRadius: 10,
-    alignItems: "center",
-    marginTop: 12,
-  },
-
-  buttonText: {
-    color: "#ffffff",
-    fontWeight: "bold",
-  },
-});
+;
