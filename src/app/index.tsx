@@ -13,8 +13,14 @@ import { products, type Product } from "../constants/products";
 export default function HomeScreen() {
   const [cart, setCart] = useState<Product[]>([]);
 
+
   function addToCart (produto: Product){
     setCart((current) => [...current,produto]);
+  }
+  
+  function removeFromCart(index: number){
+    setCart((current)=>
+    current.filter((_, itemIndex)=> itemIndex !== index));
   }
   
   return (
@@ -134,11 +140,38 @@ export default function HomeScreen() {
             image={produto.image} 
             
             onAdd={() => addToCart(produto)}          />
-        ))}
-
+        ))} 
         
-      </View>
+        </View>
 
+      <Text className="text-[22px] font-extrabold mt-[30px] mb-[15px] text-[#4a2113]">
+        Carrinho
+      </Text>
+
+      {cart.length === 0 && (
+        <Text className="text-[#666666]">Seu carrinho está vazio.</Text>
+      )}
+
+      {cart.map((item, index) => (
+      <View
+        key={index}
+        className="mb-3 flex-row items-center justify-between rounded-xl bg-[#F9EFE2] p-3">
+    
+
+      <Text className="flex-1" >{item.name}</Text>
+
+      <Text className="flex-1 text-center font-bold text-[#5D4037]">
+      R$ {item.price.toFixed(2)}
+      </Text>
+
+      <TouchableOpacity 
+      onPress={()=> removeFromCart(index)}
+      className="flex-1 items-end">
+        <Text className="text-[#4a2113] font-bold">Remover</Text>
+      </TouchableOpacity>
+    </View>
+    ))} 
+    
     </ScrollView>
   );
 }
