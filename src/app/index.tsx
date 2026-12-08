@@ -4,14 +4,18 @@ import {
   ScrollView,
   Text,
   TouchableOpacity,
-  View
+  View,
 } from "react-native";
 
-import ProductCard from "@/components/product-card";
-import { products } from "@/constants/products";
+import ProductCard from "../components/product-card";
+import { products, type Product } from "../constants/products";
 
 export default function HomeScreen() {
-  const [cartCount, setCartCount]=useState(0);
+  const [cart, setCart] = useState<Product[]>([]);
+
+  function addToCart (produto: Product){
+    setCart((current) => [...current,produto]);
+  }
   
   return (
     <ScrollView 
@@ -22,6 +26,10 @@ export default function HomeScreen() {
       <View className="mb-[25px] mt-[50px]">
         <Text className="text-base text-[#4A2113] text-[16px]">
           Que bom ter você aqui! 👋
+        </Text>
+
+        <Text className="mt-2 text-base font-bold text-amber-950">
+          Itens no carrinho : {cart.length}
         </Text>
 
         <Text className="mt-[5px] text-[28px] font-extrabold text-[#4A2113]">
@@ -118,47 +126,17 @@ export default function HomeScreen() {
       </Text>
 
       <View className="flex-row justify-between flex-wrap">
-        {products.map((products) => (
+        {products.map((produto) => (
           <ProductCard
-            key={products.id}
-            name={products.name}
-            price={products.price}
-            onAdd={() => setCartCount(cartCount + 1)} 
-            image={products.image} 
-            description={products.description}          />
+            key={produto.id}
+            name={produto.name}
+            price={produto.price}
+            image={produto.image} 
+            
+            onAdd={() => addToCart(produto)}          />
         ))}
 
-        <TouchableOpacity 
-          className="w-[48%] bg-[#F9EFE2]  py-[10px] rounded-[16px] items-center border-[##e9dbcb]"
-          
-          accessibilityRole="button"
-          accessibilityLabel="Ver brownie de nutella">
-
-            <Image
-            source={require("../../assets/brownie-nutella.png")}
-            className="w-[100%] h-[90px] mb-[8px]"
-            resizeMode="contain"
-          />
-          
-          <Text className="text-[#4A2113] text-[15px] font-extrabold text-center" >Brownie de Nutella</Text>
-        </TouchableOpacity>
-
-         <TouchableOpacity 
-          className="w-[48%] bg-[#F9EFE2] py-[10px] rounded-[16px] items-center border-[#e9dbcb]"
-          
-          accessibilityRole="button"
-          accessibilityLabel="Ver brownie de pistache">
-
-            <Image
-            source={require("../../assets/brownie-pistache.png")}
-            className="w-[100%] h-[90px] mb-[8px]"
-            resizeMode="contain"
-          />
-          
-          <Text className="text-[#4A2113] text-[15px] font-extrabold text-center" >Brownie de Pistache</Text>
-        </TouchableOpacity>
-
-         
+        
       </View>
 
     </ScrollView>

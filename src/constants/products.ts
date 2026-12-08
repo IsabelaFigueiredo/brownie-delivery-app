@@ -21,7 +21,7 @@ export const products: Product[] = [
   },
   {
     id: "2",
-    name: "Brownie Chocolate Intenso",
+    name: "Chocolate Intenso",
     description: "Chocolate intenso e textura cremosa.",
     price: 10.90,
     category: "Tradicionais",
@@ -29,7 +29,7 @@ export const products: Product[] = [
   },
   {
     id: "3",
-    name: "Brownie Frutas Vermelhas ",
+    name: "Frutas Vermelhas ",
     description: "Brownie com recheio de  geleia artesanal de frutas vermelhas .",
     price: 13.90,
     category: "Recheados",
@@ -45,7 +45,7 @@ export const products: Product[] = [
   },
   {
     id: "5",
-    name: "Brownie Ninho Maltado",
+    name: "Ninho Maltado",
     description: "Brownie com cobertura de creme de leite ninho.",
     price: 12.90,
     category: "Especiais",
@@ -59,12 +59,5 @@ export const products: Product[] = [
     category: "Especiais",
     image: require("../../assets/brownie-pistache.png"),
   },
-  {
-    id: "7",
-    name: "Brownie de Nutella",
-    description: "Brownie com cobertura de nutella e avelã.",
-    price: 13.90,
-    category: "Especiais",
-    image: require("../../assets/brownie-nutella.png"),
-  },
+  
 ];
