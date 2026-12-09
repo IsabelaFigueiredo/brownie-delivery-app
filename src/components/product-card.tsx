@@ -27,7 +27,7 @@ export default function ProductCard({
     <View className="bg-[#FFF3E6] rounded-[15px] mb-[15px]  w-[48%]">
       <Image
         source={image}
-        className="w-full h-[120px]" resizeMode="contain"
+        className="w-full h-[110px]" resizeMode="contain"
       />
       
 
