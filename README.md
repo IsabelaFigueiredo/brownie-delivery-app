@@ -1,56 +1,57 @@
-# Welcome to your Expo app 👋
+# Brown Delivery
 
-This is an [Expo](https://expo.dev) project created with [`create-expo-app`](https://www.npmjs.com/package/create-expo-app).
+## Descrição
 
-## Get started
+O Brown Delivery é um aplicativo de delivery de brownies desenvolvido para a disciplina de Linguagem de Script, ministrada pelo professor Carlos Nascimento. Em uma única tela, o cliente pode explorar o cardápio, montar o carrinho e simular um pedido.
 
-1. Install dependencies
+## Objetivo
+
+Facilitar a escolha de brownies pelo celular. O cliente pode encontrar um sabor pelo nome, consultar seu preço e conferir quanto vai gastar antes de confirmar o pedido.
+
+## Tecnologias utilizadas
+
+- **React Native** para construir a interface do aplicativo.
+- **Expo** para executar o aplicativo durante o desenvolvimento.
+- **TypeScript** para definir os tipos dos produtos e dos dados do carrinho.
+- **NativeWind** para estilizar os componentes.
+
+## Funcionalidades
+
+- Visualizar dois brownies em destaque na tela inicial.
+- Tocar em **Ver cardápio** para rolar até a lista completa de produtos.
+- Consultar a imagem, o nome e o preço de cada brownie.
+- Pesquisar um sabor digitando o nome completo ou parte dele.
+- Adicionar brownies ao carrinho e remover uma unidade por vez.
+- Acompanhar a quantidade de itens e o valor total a cada alteração.
+- Confirmar o pedido e visualizar uma mensagem com o valor final. Após a confirmação, o aplicativo esvazia o carrinho.
+
+## Estrutura do projeto
+
+| Pasta ou arquivo | Função |
+| --- | --- |
+| `index.tsx` | Reúne os destaques, a busca, o cardápio, o carrinho e a confirmação do pedido. |
+| `components/` | Contém componentes reutilizáveis, como o cartão de produto exibido nos destaques e no cardápio. |
+| `constants/` | Armazena a lista de produtos e a definição do tipo `Product`. |
+| `assets/` | Armazena imagens do aplicativo, como o logotipo e a imagem do trio de brownies. |
+
+## Como executar
+
+Com o Node.js e o npm instalados, abra o terminal na pasta do projeto que contém o arquivo `package.json`.
+
+1. Instale as dependências do projeto.
 
    ```bash
    npm install
    ```
 
-2. Start the app
+2. Inicie o aplicativo com o Expo.
 
    ```bash
    npx expo start
    ```
 
-In the output, you'll find options to open the app in a
+3. Conecte o celular e o computador à mesma rede Wi-Fi. Com uma versão do Expo Go compatível com o projeto, escaneie o QR Code exibido no terminal para abrir o aplicativo.
 
-- [development build](https://docs.expo.dev/develop/development-builds/introduction/)
-- [Android emulator](https://docs.expo.dev/workflow/android-studio-emulator/)
-- [iOS simulator](https://docs.expo.dev/workflow/ios-simulator/)
-- [Expo Go](https://expo.dev/go), a limited sandbox for trying out app development with Expo
+## Desenvolvedora
 
-You can start developing by editing the files inside the **app** directory. This project uses [file-based routing](https://docs.expo.dev/router/introduction).
-
-## Get a fresh project
-
-When you're ready, run:
-
-```bash
-npm run reset-project
-```
-
-This command will move the starter code to the **app-example** directory and create a blank **app** directory where you can start developing.
-
-### Other setup steps
-
-- To set up ESLint for linting, run `npx expo lint`, or follow our guide on ["Using ESLint and Prettier"](https://docs.expo.dev/guides/using-eslint/)
-- If you'd like to set up unit testing, follow our guide on ["Unit Testing with Jest"](https://docs.expo.dev/develop/unit-testing/)
-- Learn more about the TypeScript setup in this template in our guide on ["Using TypeScript"](https://docs.expo.dev/guides/typescript/)
-
-## Learn more
-
-To learn more about developing your project with Expo, look at the following resources:
-
-- [Expo documentation](https://docs.expo.dev/): Learn fundamentals, or go into advanced topics with our [guides](https://docs.expo.dev/guides).
-- [Learn Expo tutorial](https://docs.expo.dev/tutorial/introduction/): Follow a step-by-step tutorial where you'll create a project that runs on Android, iOS, and the web.
-
-## Join the community
-
-Join our community of developers creating universal apps.
-
-- [Expo on GitHub](https://github.com/expo/expo): View our open source platform and contribute.
-- [Discord community](https://chat.expo.dev): Chat with Expo users and ask questions.
+Isabela Maria Inocencio Figueiredo
